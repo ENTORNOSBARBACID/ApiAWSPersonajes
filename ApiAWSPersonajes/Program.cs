@@ -8,6 +8,10 @@ var builder = WebApplication.CreateBuilder(args);
 string connectionString = builder.Configuration.GetConnectionString("SqlConnection");
 builder.Services.AddDbContext<TelevisionContext>(options => options.UseMySQL(connectionString));
 builder.Services.AddTransient<RepositoryTelevision>();
+builder.Services.AddCors(p => p.AddPolicy("corsenabled", options =>
+{
+    options.WithOrigins("*").AllowAnyMethod().AllowAnyHeader();
+}));
 
 // Add services to the container.
 
@@ -33,6 +37,7 @@ app.MapGet("/", context =>
     return Task.CompletedTask;
 });
 
+app.UseCors("corsenabled");
 
 app.UseHttpsRedirection();
 
